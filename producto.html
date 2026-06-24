@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detalle de Producto | 3D's PVC Innovative</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"><span class="text-accent">3D's</span> PVC Innovative</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link active" href="tienda.html">Tienda</a></li>
+            <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+            <li class="nav-item">
+              <a class="nav-link carrito-icono" href="carrito.html">
+                🛒<span class="carrito-contador" id="contadorCarrito">0</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="page-header text-white">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb mb-2">
+          <li class="breadcrumb-item"><a href="index.html" class="text-white">Inicio</a></li>
+          <li class="breadcrumb-item"><a href="tienda.html" class="text-white">Tienda</a></li>
+          <li class="breadcrumb-item active text-accent" aria-current="page" id="breadcrumbProducto">Producto</li>
+        </ol>
+      </nav>
+    </div>
+  </div>
+
+  <main class="py-5">
+    <div class="container">
+      <div class="row g-5">
+
+        <div class="col-lg-6">
+          <img id="productoImagen" src="" alt="" class="img-fluid rounded-4 shadow w-100" />
+        </div>
+
+        <div class="col-lg-6">
+          <span class="badge bg-accent badge-categoria mb-2" id="productoCategoria">Categoría</span>
+          <h1 class="fw-bold h2" id="productoNombre">Nombre del producto</h1>
+          <p class="producto-precio mb-3" id="productoPrecio">$0.00</p>
+          <p class="text-muted" id="productoDescripcion">Descripción del producto.</p>
+
+          <p class="small text-muted mb-4" id="productoStock">Stock disponible: 0 unidades</p>
+
+          <!-- ==========================================
+               Selector de cantidad y botón de agregar al carrito
+          ========================================== -->
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <label for="cantidadProducto" class="fw-semibold mb-0">Cantidad:</label>
+            <div class="input-group" style="width: 140px;">
+              <button class="btn btn-outline-secondary" type="button" id="btnMenos">−</button>
+              <input type="number" id="cantidadProducto" class="form-control text-center" value="1" min="1" />
+              <button class="btn btn-outline-secondary" type="button" id="btnMas">+</button>
+            </div>
+          </div>
+
+          <button id="btnAgregarCarrito" class="btn btn-accent btn-lg w-100">Agregar al carrito</button>
+
+          <div id="mensajeAgregado" class="alert alert-success mt-3 d-none">
+            Producto agregado al carrito correctamente.
+          </div>
+
+          <a href="tienda.html" class="btn btn-outline-accent mt-3 w-100">Volver a la tienda</a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="custom-footer py-4">
+    <div class="container text-center">
+      <p class="fw-bold text-white mb-1">3D's PVC Innovative</p>
+      <p class="small mb-0">© 2026 3D's PVC Innovative. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/carrito.js"></script>
+
+  <!-- ==========================================
+       JavaScript de la página de detalle:
+       lee el ID desde la URL y muestra ese producto
+  ========================================== -->
+  <script>
+    // Leemos el parámetro "id" de la URL (ej. producto.html?id=3)
+    const parametrosURL = new URLSearchParams(window.location.search);
+    const idProducto = parametrosURL.get("id");
+
+    // Buscamos el producto correspondiente usando la función de productos.js
+    const producto = buscarProductoPorId(idProducto);
+
+    // Estructura condicional: si el producto no existe, mostramos un aviso
+    if (!producto) {
+      document.querySelector("main .container").innerHTML =
+        '<p class="text-center py-5">Producto no encontrado. <a href="tienda.html">Volver a la tienda</a></p>';
+    } else {
+      // Si existe, llenamos todos los campos de la página
+      document.title = producto.nombre + " | 3D's PVC Innovative";
+      document.getElementById("breadcrumbProducto").textContent = producto.nombre;
+      document.getElementById("productoImagen").src = producto.imagen;
+      document.getElementById("productoImagen").alt = producto.nombre;
+      document.getElementById("productoCategoria").textContent = producto.categoria;
+      document.getElementById("productoNombre").textContent = producto.nombre;
+      document.getElementById("productoPrecio").textContent = formatearPrecio(producto.precio);
+      document.getElementById("productoDescripcion").textContent = producto.descripcionLarga;
+      document.getElementById("productoStock").textContent = `Stock disponible: ${producto.stock} unidades`;
+
+      // Botones de cantidad (+ y -)
+      const inputCantidad = document.getElementById("cantidadProducto");
+
+      document.getElementById("btnMas").addEventListener("click", function () {
+        inputCantidad.value = Number(inputCantidad.value) + 1;
+      });
+
+      document.getElementById("btnMenos").addEventListener("click", function () {
+        const valorActual = Number(inputCantidad.value);
+        if (valorActual > 1) {
+          inputCantidad.value = valorActual - 1;
+        }
+      });
+
+      // Botón de agregar al carrito
+      document.getElementById("btnAgregarCarrito").addEventListener("click", function () {
+        const cantidad = Number(inputCantidad.value);
+        agregarAlCarrito(producto.id, cantidad);
+
+        const mensaje = document.getElementById("mensajeAgregado");
+        mensaje.classList.remove("d-none");
+
+        // Ocultamos el mensaje automáticamente después de 2.5 segundos
+        setTimeout(function () {
+          mensaje.classList.add("d-none");
+        }, 2500);
+      });
+    }
+  </script>
+
+</body>
+</html>

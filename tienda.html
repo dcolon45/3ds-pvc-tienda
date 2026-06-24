@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tienda | 3D's PVC Innovative</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"><span class="text-accent">3D's</span> PVC Innovative</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link active" href="tienda.html">Tienda</a></li>
+            <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+            <li class="nav-item">
+              <a class="nav-link carrito-icono" href="carrito.html">
+                🛒<span class="carrito-contador" id="contadorCarrito">0</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Encabezado de página -->
+  <div class="page-header text-white">
+    <div class="container">
+      <h1 class="fw-bold">Nuestra Tienda</h1>
+      <p class="lead mb-0">Encuentra el producto perfecto para tu proyecto</p>
+    </div>
+  </div>
+
+  <main class="py-5">
+    <div class="container">
+
+      <!-- ==========================================
+           FILTROS POR CATEGORÍA
+           Botones que filtran los productos con JavaScript
+      ========================================== -->
+      <div class="d-flex flex-wrap justify-content-center gap-2 mb-5" id="filtrosCategoria">
+        <button class="btn btn-accent filtro-btn active" data-categoria="todos">Todos</button>
+        <button class="btn btn-outline-accent filtro-btn" data-categoria="cocina">Cocinas</button>
+        <button class="btn btn-outline-accent filtro-btn" data-categoria="fachada">Fachadas</button>
+        <button class="btn btn-outline-accent filtro-btn" data-categoria="accesorios">Accesorios y Servicios</button>
+      </div>
+
+      <!-- ==========================================
+           GRID DE PRODUCTOS
+           Se llena dinámicamente con JavaScript
+      ========================================== -->
+      <div class="row g-4" id="contenedorProductos">
+        <!-- Las tarjetas se generan con JS desde productos.js -->
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="custom-footer py-4">
+    <div class="container text-center">
+      <p class="fw-bold text-white mb-1">3D's PVC Innovative</p>
+      <p class="small mb-0">© 2026 3D's PVC Innovative. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/carrito.js"></script>
+
+  <!-- ==========================================
+       JavaScript de la página de tienda
+  ========================================== -->
+  <script>
+    /**
+     * Construye y muestra las tarjetas de producto.
+     * Recibe un arreglo ya filtrado (o el completo).
+     */
+    function renderizarProductos(listaProductos) {
+      const contenedor = document.getElementById("contenedorProductos");
+      contenedor.innerHTML = ""; // Limpiamos antes de volver a dibujar
+
+      // Bucle for...of: otra forma de iterar arreglos
+      for (const producto of listaProductos) {
+        const columna = document.createElement("div");
+        columna.className = "col-sm-6 col-lg-3";
+
+        columna.innerHTML = `
+          <div class="card h-100 producto-card border-0 shadow-sm" data-id="${producto.id}">
+            <img src="${producto.imagen}" class="card-img-top" alt="${producto.nombre}">
+            <div class="card-body">
+              <span class="badge bg-accent badge-categoria mb-2">${producto.categoria}</span>
+              <h6 class="card-title fw-bold">${producto.nombre}</h6>
+              <p class="card-text text-muted small">${producto.descripcionCorta}</p>
+              <p class="producto-precio mb-2">${formatearPrecio(producto.precio)}</p>
+              <a href="producto.html?id=${producto.id}" class="btn btn-outline-accent btn-sm w-100">Ver detalles</a>
+            </div>
+          </div>
+        `;
+
+        contenedor.appendChild(columna);
+      }
+
+      activarResaltadoDeProductos();
+    }
+
+    /**
+     * Resalta la tarjeta al pasar el mouse y navega al detalle al hacer clic
+     */
+    function activarResaltadoDeProductos() {
+      const tarjetas = document.querySelectorAll(".producto-card");
+
+      tarjetas.forEach(function (tarjeta) {
+        tarjeta.addEventListener("mouseenter", function () {
+          tarjeta.classList.add("resaltado");
+        });
+
+        tarjeta.addEventListener("mouseleave", function () {
+          tarjeta.classList.remove("resaltado");
+        });
+
+        tarjeta.addEventListener("click", function (evento) {
+          if (evento.target.tagName !== "A") {
+            const idProducto = tarjeta.getAttribute("data-id");
+            window.location.href = `producto.html?id=${idProducto}`;
+          }
+        });
+      });
+    }
+
+    /**
+     * Lógica de filtrado por categoría usando estructuras condicionales
+     */
+    function filtrarPorCategoria(categoria) {
+      // Si seleccionó "todos", mostramos el arreglo completo
+      if (categoria === "todos") {
+        renderizarProductos(PRODUCTOS);
+        return;
+      }
+
+      // filter() crea un nuevo arreglo solo con los productos que coinciden
+      const productosFiltrados = PRODUCTOS.filter(function (producto) {
+        return producto.categoria === categoria;
+      });
+
+      renderizarProductos(productosFiltrados);
+    }
+
+    // Conectamos los botones de filtro
+    const botonesFiltro = document.querySelectorAll(".filtro-btn");
+
+    botonesFiltro.forEach(function (boton) {
+      boton.addEventListener("click", function () {
+        // Quitamos la clase activa de todos los botones
+        botonesFiltro.forEach(function (b) {
+          b.classList.remove("btn-accent");
+          b.classList.add("btn-outline-accent");
+        });
+
+        // Marcamos el botón presionado como activo
+        boton.classList.remove("btn-outline-accent");
+        boton.classList.add("btn-accent");
+
+        const categoriaSeleccionada = boton.getAttribute("data-categoria");
+        filtrarPorCategoria(categoriaSeleccionada);
+      });
+    });
+
+    // Al cargar la página, mostramos todos los productos
+    renderizarProductos(PRODUCTOS);
+  </script>
+
+</body>
+</html>

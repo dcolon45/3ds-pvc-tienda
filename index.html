@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D's PVC Innovative | Tienda Online</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+  <!-- ==========================================
+       HEADER / NAVBAR
+       Elemento semántico: <header>, <nav>
+  ========================================== -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"><span class="text-accent">3D's</span> PVC Innovative</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link active" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="tienda.html">Tienda</a></li>
+            <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+            <li class="nav-item">
+              <a class="nav-link carrito-icono" href="carrito.html">
+                🛒<span class="carrito-contador" id="contadorCarrito">0</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ==========================================
+       MAIN
+  ========================================== -->
+  <main>
+
+    <!-- ==========================================
+         CARRUSEL DE IMÁGENES - Requisito de JavaScript
+         Usamos el componente carousel de Bootstrap, que
+         funciona mediante JavaScript (data-bs-* attributes
+         + bootstrap.bundle.js)
+    ========================================== -->
+    <div id="carruselPrincipal" class="carousel slide hero-carrusel" data-bs-ride="carousel">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#carruselPrincipal" data-bs-slide-to="0" class="active"></button>
+        <button type="button" data-bs-target="#carruselPrincipal" data-bs-slide-to="1"></button>
+        <button type="button" data-bs-target="#carruselPrincipal" data-bs-slide-to="2"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active" style="background-image: url('images/proyecto2.jpg');">
+          <div class="container h-100 d-flex align-items-center">
+            <div class="carousel-caption text-start">
+              <h1>Cocinas en PVC, diseño moderno</h1>
+              <p class="lead">Transforma tu cocina con materiales premium y acabados minimalistas</p>
+              <a href="tienda.html" class="btn btn-accent btn-lg mt-2">Ver catálogo</a>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item" style="background-image: url('images/proyecto4.jpg');">
+          <div class="container h-100 d-flex align-items-center">
+            <div class="carousel-caption text-start">
+              <h1>Fachadas que destacan</h1>
+              <p class="lead">Renueva tu propiedad con paneles resistentes al clima tropical</p>
+              <a href="tienda.html" class="btn btn-accent btn-lg mt-2">Ver catálogo</a>
+            </div>
+          </div>
+        </div>
+        <div class="carousel-item" style="background-image: url('images/proyecto3.jpg');">
+          <div class="container h-100 d-flex align-items-center">
+            <div class="carousel-caption text-start">
+              <h1>Instalación profesional incluida</h1>
+              <p class="lead">Nuestro equipo certificado se encarga de todo el proceso</p>
+              <a href="tienda.html" class="btn btn-accent btn-lg mt-2">Ver catálogo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#carruselPrincipal" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#carruselPrincipal" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+
+    <!-- ==========================================
+         PRODUCTOS DESTACADOS
+         Se llenan dinámicamente con JavaScript desde productos.js
+    ========================================== -->
+    <section class="py-5" id="destacados">
+      <div class="container">
+        <div class="text-center mb-5">
+          <h2 class="fw-bold">Productos Destacados</h2>
+          <p class="text-muted">Resalta con el mouse y haz clic para ver más detalles</p>
+        </div>
+
+        <div class="row g-4" id="contenedorDestacados">
+          <!-- Las tarjetas se generan dinámicamente con JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         BENEFICIOS RÁPIDOS
+    ========================================== -->
+    <section class="py-5 bg-light">
+      <div class="container">
+        <div class="row text-center g-4">
+          <div class="col-md-4">
+            <h5 class="fw-bold">🚚 Envío en toda Puerto Rico</h5>
+            <p class="text-muted small">Entregamos en toda la isla en 5-7 días hábiles</p>
+          </div>
+          <div class="col-md-4">
+            <h5 class="fw-bold">🛠️ Instalación profesional</h5>
+            <p class="text-muted small">Técnicos certificados disponibles para tu proyecto</p>
+          </div>
+          <div class="col-md-4">
+            <h5 class="fw-bold">✅ Garantía en materiales</h5>
+            <p class="text-muted small">Todos nuestros productos incluyen garantía</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       FOOTER
+  ========================================== -->
+  <footer class="custom-footer py-4">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-3">
+          <p class="fw-bold text-white">3D's PVC Innovative</p>
+          <p class="small">Cocinas y fachadas en PVC, diseño moderno y minimalista en Puerto Rico.</p>
+        </div>
+        <div class="col-md-4 mb-3">
+          <p class="fw-bold text-white">Enlaces</p>
+          <p class="small"><a href="tienda.html">Tienda</a></p>
+          <p class="small"><a href="terminos.html">Términos y condiciones</a></p>
+          <p class="small"><a href="envios.html">Política de envíos</a></p>
+        </div>
+        <div class="col-md-4 mb-3">
+          <p class="fw-bold text-white">Contacto</p>
+          <p class="small">📞 (787) 000-0000</p>
+          <p class="small">✉️ info@3dspvcinnovative.com</p>
+        </div>
+      </div>
+      <hr style="opacity: 0.1;" />
+      <p class="small text-center mb-0">© 2026 3D's PVC Innovative. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS Bundle (necesario para el carrusel y el navbar) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Scripts propios del proyecto -->
+  <script src="js/productos.js"></script>
+  <script src="js/carrito.js"></script>
+
+  <!-- ==========================================
+       JavaScript específico de esta página:
+       genera las tarjetas de productos destacados
+       e implementa el resaltado al pasar el mouse
+  ========================================== -->
+  <script>
+    /**
+     * Genera dinámicamente las tarjetas de los primeros 4 productos
+     * usando el arreglo PRODUCTOS de productos.js
+     */
+    function mostrarProductosDestacados() {
+      const contenedor = document.getElementById("contenedorDestacados");
+
+      // Bucle for para recorrer solo los primeros 4 productos
+      for (let i = 0; i < 4; i++) {
+        const producto = PRODUCTOS[i];
+
+        const columna = document.createElement("div");
+        columna.className = "col-sm-6 col-lg-3";
+
+        columna.innerHTML = `
+          <div class="card h-100 producto-card border-0 shadow-sm" data-id="${producto.id}">
+            <img src="${producto.imagen}" class="card-img-top" alt="${producto.nombre}">
+            <div class="card-body">
+              <span class="badge bg-accent badge-categoria mb-2">${producto.categoria}</span>
+              <h6 class="card-title fw-bold">${producto.nombre}</h6>
+              <p class="producto-precio mb-2">${formatearPrecio(producto.precio)}</p>
+              <a href="producto.html?id=${producto.id}" class="btn btn-outline-accent btn-sm w-100">Ver detalles</a>
+            </div>
+          </div>
+        `;
+
+        contenedor.appendChild(columna);
+      }
+
+      // Una vez creadas las tarjetas, activamos el efecto de resaltado
+      activarResaltadoDeProductos();
+    }
+
+    /**
+     * Requisito de JavaScript: resaltar productos al pasar el mouse
+     * y mostrar detalles al hacer clic.
+     */
+    function activarResaltadoDeProductos() {
+      const tarjetas = document.querySelectorAll(".producto-card");
+
+      tarjetas.forEach(function (tarjeta) {
+        // Al pasar el mouse por encima, se añade la clase "resaltado"
+        tarjeta.addEventListener("mouseenter", function () {
+          tarjeta.classList.add("resaltado");
+        });
+
+        // Al sacar el mouse, se quita el resaltado
+        tarjeta.addEventListener("mouseleave", function () {
+          tarjeta.classList.remove("resaltado");
+        });
+
+        // Al hacer clic en cualquier parte de la tarjeta, navega al detalle
+        tarjeta.addEventListener("click", function (evento) {
+          // Evitamos doble navegación si el clic fue directo en el enlace
+          if (evento.target.tagName !== "A") {
+            const idProducto = tarjeta.getAttribute("data-id");
+            window.location.href = `producto.html?id=${idProducto}`;
+          }
+        });
+      });
+    }
+
+    // Ejecutamos al cargar la página
+    mostrarProductosDestacados();
+  </script>
+
+</body>
+</html>

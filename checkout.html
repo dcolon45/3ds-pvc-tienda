@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Checkout | 3D's PVC Innovative</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"><span class="text-accent">3D's</span> PVC Innovative</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="tienda.html">Tienda</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+            <li class="nav-item">
+              <a class="nav-link carrito-icono" href="carrito.html">
+                🛒<span class="carrito-contador" id="contadorCarrito">0</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="page-header text-white">
+    <div class="container">
+      <h1 class="fw-bold">Finalizar Compra</h1>
+    </div>
+  </div>
+
+  <main class="py-5">
+    <div class="container">
+      <div class="row g-5">
+
+        <!-- ==========================================
+             FORMULARIO DE CHECKOUT
+             Validación de campos en tiempo real con JavaScript
+        ========================================== -->
+        <div class="col-lg-7">
+          <form id="formCheckout" novalidate>
+
+            <h5 class="fw-bold mb-3">Información de envío</h5>
+
+            <div class="mb-3">
+              <label for="nombreCompleto" class="form-label">Nombre completo</label>
+              <input type="text" class="form-control" id="nombreCompleto" />
+              <div class="invalid-feedback" id="errorNombre"></div>
+            </div>
+
+            <div class="mb-3">
+              <label for="correoCheckout" class="form-label">Correo electrónico</label>
+              <input type="email" class="form-control" id="correoCheckout" />
+              <div class="invalid-feedback" id="errorCorreo"></div>
+            </div>
+
+            <div class="mb-3">
+              <label for="direccion" class="form-label">Dirección de entrega</label>
+              <input type="text" class="form-control" id="direccion" />
+              <div class="invalid-feedback" id="errorDireccion"></div>
+            </div>
+
+            <div class="mb-3">
+              <label for="telefonoCheckout" class="form-label">Teléfono</label>
+              <input type="tel" class="form-control" id="telefonoCheckout" />
+              <div class="invalid-feedback" id="errorTelefono"></div>
+            </div>
+
+            <h5 class="fw-bold mb-3 mt-4">Información de pago (ficticia)</h5>
+
+            <div class="mb-3">
+              <label for="numeroTarjeta" class="form-label">Número de tarjeta</label>
+              <input type="text" class="form-control" id="numeroTarjeta" placeholder="0000 0000 0000 0000" maxlength="19" />
+              <div class="invalid-feedback" id="errorTarjeta"></div>
+            </div>
+
+            <div class="row">
+              <div class="col-6 mb-3">
+                <label for="fechaExpiracion" class="form-label">Expiración (MM/AA)</label>
+                <input type="text" class="form-control" id="fechaExpiracion" placeholder="MM/AA" maxlength="5" />
+                <div class="invalid-feedback" id="errorFecha"></div>
+              </div>
+              <div class="col-6 mb-3">
+                <label for="cvv" class="form-label">CVV</label>
+                <input type="text" class="form-control" id="cvv" placeholder="123" maxlength="4" />
+                <div class="invalid-feedback" id="errorCVV"></div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-accent btn-lg w-100 mt-3">Confirmar y pagar</button>
+
+          </form>
+        </div>
+
+        <!-- Resumen de la orden -->
+        <div class="col-lg-5">
+          <div class="resumen-orden">
+            <h5 class="fw-bold mb-3">Resumen de tu orden</h5>
+            <div id="resumenItemsCheckout">
+              <!-- Se llena con JavaScript -->
+            </div>
+            <hr />
+            <div class="d-flex justify-content-between mb-2">
+              <span>Subtotal</span>
+              <span id="checkoutSubtotal">$0.00</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Envío</span>
+              <span id="checkoutEnvio">$0.00</span>
+            </div>
+            <hr />
+            <div class="d-flex justify-content-between fw-bold fs-5">
+              <span>Total</span>
+              <span class="text-accent" id="checkoutTotal">$0.00</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="custom-footer py-4">
+    <div class="container text-center">
+      <p class="fw-bold text-white mb-1">3D's PVC Innovative</p>
+      <p class="small mb-0">© 2026 3D's PVC Innovative. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/carrito.js"></script>
+
+  <!-- ==========================================
+       JavaScript del checkout: resumen + validación en tiempo real
+  ========================================== -->
+  <script>
+    const COSTO_ENVIO = 25.00;
+
+    /**
+     * Muestra el resumen de los productos del carrito en el checkout
+     */
+    function mostrarResumenCheckout() {
+      const carrito = obtenerCarrito();
+      const contenedor = document.getElementById("resumenItemsCheckout");
+
+      if (carrito.length === 0) {
+        contenedor.innerHTML = '<p class="small">No tienes productos en el carrito.</p>';
+      } else {
+        contenedor.innerHTML = "";
+        for (const item of carrito) {
+          const producto = buscarProductoPorId(item.id);
+          if (!producto) continue;
+
+          const p = document.createElement("p");
+          p.className = "d-flex justify-content-between small mb-2";
+          p.innerHTML = `<span>${producto.nombre} x${item.cantidad}</span><span>${formatearPrecio(producto.precio * item.cantidad)}</span>`;
+          contenedor.appendChild(p);
+        }
+      }
+
+      const subtotal = calcularSubtotalCarrito();
+      const envio = subtotal > 0 ? COSTO_ENVIO : 0;
+
+      document.getElementById("checkoutSubtotal").textContent = formatearPrecio(subtotal);
+      document.getElementById("checkoutEnvio").textContent = formatearPrecio(envio);
+      document.getElementById("checkoutTotal").textContent = formatearPrecio(subtotal + envio);
+    }
+
+    mostrarResumenCheckout();
+
+    /* ==========================================
+       VALIDACIÓN DE FORMULARIO EN TIEMPO REAL
+       Requisito de JavaScript: retroalimentación inmediata
+       mientras el usuario escribe (evento "input"), no solo
+       al momento de enviar el formulario.
+    ========================================== */
+
+    const campoNombre = document.getElementById("nombreCompleto");
+    const campoCorreo = document.getElementById("correoCheckout");
+    const campoDireccion = document.getElementById("direccion");
+    const campoTelefono = document.getElementById("telefonoCheckout");
+    const campoTarjeta = document.getElementById("numeroTarjeta");
+    const campoFecha = document.getElementById("fechaExpiracion");
+    const campoCVV = document.getElementById("cvv");
+
+    /**
+     * Función genérica para marcar un campo como válido o inválido
+     */
+    function validarCampo(campo, esValido, mensajeError) {
+      const contenedorError = document.getElementById("error" + campo.id.charAt(0).toUpperCase() + campo.id.slice(1));
+
+      if (esValido) {
+        campo.classList.remove("is-invalid");
+        campo.classList.add("is-valid");
+      } else {
+        campo.classList.remove("is-valid");
+        campo.classList.add("is-invalid");
+        if (contenedorError) {
+          contenedorError.textContent = mensajeError;
+        }
+      }
+
+      return esValido;
+    }
+
+    // Validación de nombre: al menos 3 caracteres, mientras el usuario escribe
+    campoNombre.addEventListener("input", function () {
+      const valor = campoNombre.value.trim();
+      validarCampo(document.getElementById("nombreCompleto"), valor.length >= 3, "Ingresa tu nombre completo (mínimo 3 caracteres).");
+    });
+
+    // Validación de correo con expresión regular simple
+    campoCorreo.addEventListener("input", function () {
+      const patronCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      const esValido = patronCorreo.test(campoCorreo.value.trim());
+      validarCampo(campoCorreo, esValido, "Ingresa un correo electrónico válido.");
+    });
+
+    // Validación de dirección: al menos 5 caracteres
+    campoDireccion.addEventListener("input", function () {
+      const valor = campoDireccion.value.trim();
+      validarCampo(campoDireccion, valor.length >= 5, "Ingresa una dirección válida.");
+    });
+
+    // Validación de teléfono: solo números, 7-15 dígitos
+    campoTelefono.addEventListener("input", function () {
+      const patronTelefono = /^[0-9\-\+\s\(\)]{7,15}$/;
+      const esValido = patronTelefono.test(campoTelefono.value.trim());
+      validarCampo(campoTelefono, esValido, "Ingresa un número de teléfono válido.");
+    });
+
+    // Validación de tarjeta: formatea automáticamente y valida 16 dígitos
+    campoTarjeta.addEventListener("input", function () {
+      // Quitamos espacios y dejamos solo números
+      let soloNumeros = campoTarjeta.value.replace(/\D/g, "");
+      // Insertamos un espacio cada 4 dígitos
+      let formateado = soloNumeros.replace(/(.{4})/g, "$1 ").trim();
+      campoTarjeta.value = formateado;
+
+      const esValido = soloNumeros.length === 16;
+      validarCampo(campoTarjeta, esValido, "El número de tarjeta debe tener 16 dígitos.");
+    });
+
+    // Validación de fecha de expiración: formato MM/AA
+    campoFecha.addEventListener("input", function () {
+      let valor = campoFecha.value.replace(/\D/g, "");
+      if (valor.length >= 3) {
+        valor = valor.slice(0, 2) + "/" + valor.slice(2, 4);
+      }
+      campoFecha.value = valor;
+
+      const patronFecha = /^(0[1-9]|1[0-2])\/\d{2}$/;
+      const esValido = patronFecha.test(valor);
+      validarCampo(campoFecha, esValido, "Usa el formato MM/AA.");
+    });
+
+    // Validación de CVV: 3 o 4 dígitos
+    campoCVV.addEventListener("input", function () {
+      campoCVV.value = campoCVV.value.replace(/\D/g, "");
+      const esValido = campoCVV.value.length === 3 || campoCVV.value.length === 4;
+      validarCampo(campoCVV, esValido, "El CVV debe tener 3 o 4 dígitos.");
+    });
+
+    /**
+     * Al enviar el formulario, validamos TODOS los campos de una vez
+     */
+    document.getElementById("formCheckout").addEventListener("submit", function (evento) {
+      evento.preventDefault();
+
+      // Disparamos manualmente cada validación por si el usuario no tocó algún campo
+      campoNombre.dispatchEvent(new Event("input"));
+      campoCorreo.dispatchEvent(new Event("input"));
+      campoDireccion.dispatchEvent(new Event("input"));
+      campoTelefono.dispatchEvent(new Event("input"));
+      campoTarjeta.dispatchEvent(new Event("input"));
+      campoFecha.dispatchEvent(new Event("input"));
+      campoCVV.dispatchEvent(new Event("input"));
+
+      // Verificamos que ningún campo tenga la clase "is-invalid"
+      const camposInvalidos = document.querySelectorAll(".is-invalid");
+      const carritoActual = obtenerCarrito();
+
+      if (camposInvalidos.length > 0) {
+        alert("Por favor corrige los campos marcados en rojo antes de continuar.");
+        return;
+      }
+
+      if (carritoActual.length === 0) {
+        alert("Tu carrito está vacío. Agrega productos antes de pagar.");
+        return;
+      }
+
+      // Si todo es válido, simulamos el pago y vamos a la confirmación
+      vaciarCarrito();
+      window.location.href = "confirmacion.html";
+    });
+  </script>
+
+</body>
+</html>

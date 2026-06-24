@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Carrito de Compras | 3D's PVC Innovative</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+
+<body>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top custom-navbar">
+      <div class="container">
+        <a class="navbar-brand" href="index.html"><span class="text-accent">3D's</span> PVC Innovative</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <ul class="navbar-nav ms-auto align-items-lg-center">
+            <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="tienda.html">Tienda</a></li>
+            <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+            <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+            <li class="nav-item"><a class="nav-link" href="faq.html">FAQ</a></li>
+            <li class="nav-item">
+              <a class="nav-link carrito-icono active" href="carrito.html">
+                🛒<span class="carrito-contador" id="contadorCarrito">0</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <div class="page-header text-white">
+    <div class="container">
+      <h1 class="fw-bold">Tu Carrito de Compras</h1>
+    </div>
+  </div>
+
+  <main class="py-5">
+    <div class="container">
+
+      <div class="row g-5">
+
+        <div class="col-lg-8">
+          <div id="contenedorCarrito">
+            <!-- Se llena dinámicamente con JavaScript -->
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="resumen-orden">
+            <h5 class="fw-bold mb-3">Resumen de la orden</h5>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Subtotal</span>
+              <span id="subtotalTexto">$0.00</span>
+            </div>
+            <div class="d-flex justify-content-between mb-2">
+              <span>Envío estimado</span>
+              <span id="envioTexto">$0.00</span>
+            </div>
+            <hr />
+            <div class="d-flex justify-content-between fw-bold fs-5">
+              <span>Total</span>
+              <span class="text-accent" id="totalTexto">$0.00</span>
+            </div>
+            <a href="checkout.html" class="btn btn-accent w-100 mt-4" id="btnIrCheckout">Proceder al pago</a>
+            <a href="tienda.html" class="btn btn-outline-light w-100 mt-2">Seguir comprando</a>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="custom-footer py-4">
+    <div class="container text-center">
+      <p class="fw-bold text-white mb-1">3D's PVC Innovative</p>
+      <p class="small mb-0">© 2026 3D's PVC Innovative. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/productos.js"></script>
+  <script src="js/carrito.js"></script>
+
+  <!-- ==========================================
+       JavaScript de la página de carrito
+  ========================================== -->
+  <script>
+    const COSTO_ENVIO = 25.00;
+
+    /**
+     * Dibuja todos los artículos del carrito en pantalla
+     */
+    function mostrarCarrito() {
+      const carrito = obtenerCarrito();
+      const contenedor = document.getElementById("contenedorCarrito");
+
+      // Estructura condicional: si el carrito está vacío, mostramos un mensaje
+      if (carrito.length === 0) {
+        contenedor.innerHTML = `
+          <div class="text-center py-5">
+            <p class="text-muted">Tu carrito está vacío.</p>
+            <a href="tienda.html" class="btn btn-accent">Ir a la tienda</a>
+          </div>
+        `;
+        actualizarResumen(0);
+        return;
+      }
+
+      contenedor.innerHTML = ""; // limpiamos antes de dibujar
+
+      // Bucle for...of para recorrer cada artículo del carrito
+      for (const item of carrito) {
+        const producto = buscarProductoPorId(item.id);
+        if (!producto) continue; // si el producto ya no existe, lo saltamos
+
+        const subtotalItem = producto.precio * item.cantidad;
+
+        const div = document.createElement("div");
+        div.className = "carrito-item d-flex align-items-center gap-3";
+        div.innerHTML = `
+          <img src="${producto.imagen}" alt="${producto.nombre}">
+          <div class="flex-grow-1">
+            <h6 class="fw-bold mb-1">${producto.nombre}</h6>
+            <p class="small text-muted mb-1">${formatearPrecio(producto.precio)} c/u</p>
+            <div class="d-flex align-items-center gap-2">
+              <button class="btn btn-sm btn-outline-secondary btn-restar" data-id="${producto.id}">−</button>
+              <span class="fw-semibold">${item.cantidad}</span>
+              <button class="btn btn-sm btn-outline-secondary btn-sumar" data-id="${producto.id}">+</button>
+              <button class="btn btn-sm btn-link text-danger btn-eliminar" data-id="${producto.id}">Eliminar</button>
+            </div>
+          </div>
+          <p class="fw-bold mb-0">${formatearPrecio(subtotalItem)}</p>
+        `;
+
+        contenedor.appendChild(div);
+      }
+
+      conectarBotonesDeCarrito();
+      actualizarResumen(calcularSubtotalCarrito());
+    }
+
+    /**
+     * Actualiza el subtotal, envío y total en el panel de resumen
+     */
+    function actualizarResumen(subtotal) {
+      const envio = subtotal > 0 ? COSTO_ENVIO : 0;
+      const total = subtotal + envio;
+
+      document.getElementById("subtotalTexto").textContent = formatearPrecio(subtotal);
+      document.getElementById("envioTexto").textContent = formatearPrecio(envio);
+      document.getElementById("totalTexto").textContent = formatearPrecio(total);
+
+      // Si el carrito está vacío, deshabilitamos el botón de pagar
+      const botonCheckout = document.getElementById("btnIrCheckout");
+      if (subtotal === 0) {
+        botonCheckout.classList.add("disabled");
+      } else {
+        botonCheckout.classList.remove("disabled");
+      }
+    }
+
+    /**
+     * Conecta los botones de sumar, restar y eliminar de cada artículo
+     */
+    function conectarBotonesDeCarrito() {
+      document.querySelectorAll(".btn-sumar").forEach(function (boton) {
+        boton.addEventListener("click", function () {
+          const id = Number(boton.getAttribute("data-id"));
+          const carrito = obtenerCarrito();
+          const item = carrito.find(function (i) { return i.id === id; });
+          actualizarCantidad(id, item.cantidad + 1);
+          mostrarCarrito();
+        });
+      });
+
+      document.querySelectorAll(".btn-restar").forEach(function (boton) {
+        boton.addEventListener("click", function () {
+          const id = Number(boton.getAttribute("data-id"));
+          const carrito = obtenerCarrito();
+          const item = carrito.find(function (i) { return i.id === id; });
+          actualizarCantidad(id, item.cantidad - 1);
+          mostrarCarrito();
+        });
+      });
+
+      document.querySelectorAll(".btn-eliminar").forEach(function (boton) {
+        boton.addEventListener("click", function () {
+          const id = Number(boton.getAttribute("data-id"));
+          eliminarDelCarrito(id);
+          mostrarCarrito();
+        });
+      });
+    }
+
+    // Mostramos el carrito al cargar la página
+    mostrarCarrito();
+  </script>
+
+</body>
+</html>
